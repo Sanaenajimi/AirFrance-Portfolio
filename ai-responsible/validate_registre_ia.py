@@ -1,5 +1,5 @@
 """
-Contrôle de conformité du registre des usages IA (rôle AI Responsible).
+Contrôles illustratifs de cohérence du registre des usages IA (rôle AI Responsible).
 
 Vérifie notamment que :
 - tout usage classé "Risque élevé" a une déclaration effectuée, une
@@ -17,6 +17,7 @@ Usage:
 
 import argparse
 import csv
+import unicodedata
 from datetime import date, datetime
 
 AUDIT_MAX_MOIS_RISQUE_ELEVE = 12
@@ -27,11 +28,19 @@ def months_since(d: date) -> float:
     return (today.year - d.year) * 12 + (today.month - d.month)
 
 
+def normalized(value):
+    return "".join(c for c in unicodedata.normalize("NFD", str(value or "").strip().lower())
+                   if unicodedata.category(c) != "Mn")
+
+
 def validate(rows):
     issues = []
     for row in rows:
         rid = row.get("id", "?")
-        risque = row.get("classification_risque_ai_act", "").strip()
+        risque = normalized(row.get("classification_risque_ai_act"))
+        if risque not in {"risque inacceptable", "risque eleve", "risque limite", "risque minimal", "a evaluer", ""}:
+            issues.append(f"[{rid}] classification inconnue — validation humaine requise")
+            continue
 
         if risque.lower() == "risque inacceptable":
             issues.append(f"[{rid}] CRITIQUE : classé risque inacceptable — usage à interrompre immédiatement")
@@ -41,20 +50,22 @@ def validate(rows):
             continue
 
         if risque.lower() == "risque eleve":
-            if row.get("declaration_effectuee", "").strip().lower() != "oui":
+            if normalized(row.get("declaration_effectuee")) != "oui":
                 issues.append(f"[{rid}] risque élevé sans déclaration effectuée")
-            if row.get("documentation_technique_dispo", "").strip().lower() != "oui":
+            if normalized(row.get("documentation_technique_dispo")) != "oui":
                 issues.append(f"[{rid}] risque élevé sans documentation technique disponible")
-            if not row.get("mesures_surveillance_humaine", "").strip():
+            if not (row.get("mesures_surveillance_humaine") or "").strip():
                 issues.append(f"[{rid}] risque élevé sans mesure de supervision humaine documentée")
 
-            audit_raw = row.get("dernier_audit", "").strip()
+            audit_raw = (row.get("dernier_audit") or "").strip()
             if not audit_raw:
                 issues.append(f"[{rid}] risque élevé sans date d'audit renseignée")
             else:
                 try:
                     d = datetime.strptime(audit_raw, "%Y-%m-%d").date()
-                    if months_since(d) > AUDIT_MAX_MOIS_RISQUE_ELEVE:
+                    if d > date.today():
+                        issues.append(f"[{rid}] date d’audit future")
+                    elif months_since(d) > AUDIT_MAX_MOIS_RISQUE_ELEVE:
                         issues.append(f"[{rid}] dernier audit du {audit_raw} (> {AUDIT_MAX_MOIS_RISQUE_ELEVE} mois pour un risque élevé)")
                 except ValueError:
                     issues.append(f"[{rid}] date d'audit invalide : '{audit_raw}'")
@@ -79,7 +90,8 @@ def main():
         print(f"{len(issues)} anomalie(s) détectée(s) :")
         for issue in issues:
             print(f"  - {issue}")
+    return 1 if issues else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
