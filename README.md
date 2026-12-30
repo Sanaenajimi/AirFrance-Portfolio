@@ -24,9 +24,10 @@ Opérations, Ressources), ainsi qu'un rôle transverse de gouvernance.
 ## Démarrage rapide
 
 ```bash
-git clone <url-du-repo>
+git clone https://github.com/Sanaenajimi/AirFrance-Portfolio.git
+cd AirFrance-Portfolio
 python -m venv .venv 
-.\.venv\Scripts\Activate.ps1
+source .venv/bin/activate  # Windows PowerShell : .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
 # Pipeline du modèle OTP (données -> modèle -> dashboard)
@@ -35,19 +36,20 @@ cd otp-delay-risk
 python data/generate_synthetic_data.py --n-flights 20000 --seed 42 --out data/flights_synthetic.csv
 
 cd model
-python train_model.py --data ..\data\flights_synthetic.csv
+python train_model.py --data ../data/flights_synthetic.csv
 cd ..
 
 cd dashboard
 python build_dashboard.py
-cd ..\..
+cd ../..
 ```
 
 Ouvrez ensuite `otp-delay-risk/dashboard/otp_monitoring_dashboard.html` dans
 un navigateur — aucune connexion réseau ni serveur requis.
 
-Un dashboard déjà généré est disponible directement dans le dépôt pour
-consultation immédiate, sans exécuter le pipeline.
+[Dashboard public](https://sanaenajimi.github.io/AirFrance-Portfolio/) : généré à partir du même JSON de métriques que le dashboard local.
+
+La baseline J−1 exclut les mesures opérationnelles réalisées après l'instant de scoring; la validation temporelle choisit le seuil sans accès au test. Elle donne des résultats modestes sur données simulées, non déployables en l'état. Les registres et règles de gouvernance sont des exemples et ne constituent pas une certification réglementaire.
 
 ## Structure du dépôt
 
