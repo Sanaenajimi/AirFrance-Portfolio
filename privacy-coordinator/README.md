@@ -38,3 +38,5 @@ python validate_registre.py --registre templates/registre_traitements.csv
 Le script signale les traitements avec des champs manquants, une DPIA requise
 mais non suivie, un transfert hors UE non sécurisé, ou une date de réexamen
 trop ancienne (> 18 mois).
+
+**Limites.** La fenêtre de réexamen de 18 mois est un seuil interne illustratif. Le contrôle de champs ne valide pas les fondements juridiques, les transferts ou la conformité RGPD. Le script retourne 1 en présence d'une anomalie; les cas nécessitant une décision doivent être soumis au DPO.
