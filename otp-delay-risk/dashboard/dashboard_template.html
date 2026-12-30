@@ -165,8 +165,7 @@
 
   <div class="disclaimer">
     ⚠️ Données 100% simulées à des fins de démonstration (portfolio). Aucune donnée réelle Air France
-    n'est utilisée. Le modèle, les métriques et le backlog illustrent le fonctionnement attendu du
-    poste de Business Analyst du modèle de risque OTP.
+    n'est utilisée. Modèle J−1, évalué sur un jeu de test hors échantillon. Baseline exploratoire : les performances sont modestes et ne justifient pas un déploiement. Backlog fictif.
   </div>
 
   <section id="kpis">
@@ -175,7 +174,7 @@
   </section>
 
   <section>
-    <div class="card-head"><h2>Suivi hebdomadaire — taux de rupture OTP (réel vs prédit)</h2></div>
+    <div class="card-head"><h2>Suivi hebdomadaire — ruptures observées vs alertes du modèle</h2></div>
     <div class="card">
       <div id="weeklyBreachChart"></div>
       <div class="legend" id="weeklyBreachLegend"></div>
@@ -295,7 +294,9 @@ function renderKpis() {
     { label: 'Rappel', value: fmtPct(m.recall) },
     { label: 'F1-score', value: m.f1.toFixed(3) },
     { label: 'Taux rupture OTP global', value: fmtPct(DASHBOARD_DATA.overall_otp_breach_rate) },
-    { label: 'Vols analysés', value: DASHBOARD_DATA.n_flights_total.toLocaleString('fr-FR') },
+    { label: 'Vols test', value: m.n_test.toLocaleString('fr-FR') },
+    { label: 'Taux d’alertes test', value: fmtPct(m.test_alert_rate) },
+    { label: 'Budget alertes validation (cible 20%)', value: fmtPct(m.validation_alert_rate) },
   ];
   tiles.forEach(t => {
     const div = document.createElement('div');
@@ -358,7 +359,7 @@ function renderWeeklyBreachChart() {
     const d = data[idx];
     hoverLine.setAttribute('x1', x(idx)); hoverLine.setAttribute('x2', x(idx)); hoverLine.setAttribute('opacity', 1);
     showTooltip(
-      `<strong>Semaine du ${d.week}</strong><br>Réel: ${fmtPct(d.otp_breach_rate_actual)} · Prédit: ${fmtPct(d.otp_breach_rate_predicted)}<br>n=${d.n_flights} vols`,
+      `<strong>Semaine du ${d.week}</strong><br>Observé: ${fmtPct(d.otp_breach_rate_actual)} · Alertes: ${fmtPct(d.otp_breach_rate_predicted)}<br>n=${d.n_flights} vols`,
       e.clientX, e.clientY
     );
   });
@@ -369,7 +370,7 @@ function renderWeeklyBreachChart() {
 
   const legend = document.getElementById('weeklyBreachLegend');
   legend.innerHTML = `
-    <div class="item"><span class="swatch" style="background:${cssVar('--series-1')}"></span>Taux réel de rupture OTP</div>
+    <div class="item"><span class="swatch" style="background:${cssVar('--series-1')}"></span>Taux de rupture observé (simulé)</div>
     <div class="item"><span class="swatch" style="background:${cssVar('--series-2')}"></span>Taux prédit par le modèle</div>`;
 }
 
@@ -380,7 +381,7 @@ function renderWeeklyAucChart() {
   const data = DASHBOARD_DATA.weekly_monitoring.filter(d => d.model_auc !== null);
   const w = container.clientWidth || 520, h = 240, padL = 40, padR = 16, padT = 16, padB = 28;
   const plotW = w - padL - padR, plotH = h - padT - padB;
-  const minY = 0.6, maxY = 1.0;
+  const minY = 0.0, maxY = 1.0;
   const x = i => padL + (i / (data.length - 1)) * plotW;
   const y = v => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
 
@@ -393,8 +394,8 @@ function renderWeeklyAucChart() {
     label.textContent = val.toFixed(2);
     svg.appendChild(label);
   }
-  // seuil MCO de référence
-  const seuil = 0.85;
+  // Référence d'un classement aléatoire : AUC 0,5.
+  const seuil = 0.5;
   svg.appendChild(svgEl('line', { x1: padL, x2: w - padR, y1: y(seuil), y2: y(seuil), stroke: cssVar('--status-warning'), 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }));
 
   const path = data.map((d, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${y(d.model_auc)}`).join(' ');
