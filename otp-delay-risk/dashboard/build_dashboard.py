@@ -17,6 +17,8 @@ DATA_PATH = HERE / "otp_dashboard_data.json"
 BACKLOG_PATH = HERE.parent / "backlog" / "backlog_modele_otp.csv"
 TEMPLATE_PATH = HERE / "dashboard_template.html"
 OUT_PATH = HERE / "otp_monitoring_dashboard.html"
+PUBLIC_TEMPLATE_PATH = HERE / "public_dashboard_template.html"
+PUBLIC_OUT_PATH = HERE.parents[1] / "docs" / "index.html"
 
 
 def load_backlog_summary():
@@ -42,15 +44,15 @@ def main():
 
     backlog_summary = load_backlog_summary()
 
-    template = TEMPLATE_PATH.read_text(encoding="utf-8")
-    html = template.replace(
-        "/*__DASHBOARD_DATA__*/", json.dumps(dashboard_data, ensure_ascii=False)
-    ).replace(
-        "/*__BACKLOG_SUMMARY__*/", json.dumps(backlog_summary, ensure_ascii=False)
-    )
-
-    OUT_PATH.write_text(html, encoding="utf-8")
-    print(f"Dashboard généré -> {OUT_PATH}")
+    for template_path, out_path in ((TEMPLATE_PATH, OUT_PATH), (PUBLIC_TEMPLATE_PATH, PUBLIC_OUT_PATH)):
+        template = template_path.read_text(encoding="utf-8")
+        html = template.replace(
+            "/*__DASHBOARD_DATA__*/", json.dumps(dashboard_data, ensure_ascii=False)
+        ).replace(
+            "/*__BACKLOG_SUMMARY__*/", json.dumps(backlog_summary, ensure_ascii=False)
+        )
+        out_path.write_text(html, encoding="utf-8")
+        print(f"Dashboard généré -> {out_path}")
 
 
 if __name__ == "__main__":
