@@ -79,8 +79,7 @@ def generate(n_flights: int, seed: int) -> pd.DataFrame:
         pax_load_factor = float(np.clip(rng.normal(0.84, 0.09), 0.4, 1.0))
 
         # --- Modèle génératif du retard (vérité terrain simulée) ---
-        # Calibré pour un taux de rupture OTP (>15 min) proche des standards
-        # du secteur (~18-22%), à titre illustratif.
+        # Mécanisme de génération illustratif, non calibré sur des données secteur réelles.
         delay = 0.0
         delay += weather_severity * rng.normal(3, 1.5)
         delay += max(0, min_turnaround - turnaround_min) * 0.9
@@ -117,7 +116,7 @@ def generate(n_flights: int, seed: int) -> pd.DataFrame:
             "strike_day": bool(strike_day),
             "pax_load_factor": round(pax_load_factor, 2),
             "delay_minutes": round(delay, 1),
-            "otp_breach_15min": delay > 15,  # définition OTP standard (>15 min)
+            "otp_breach_15min": round(delay, 1) > 15,  # cohérent avec le retard exporté
         })
 
     return pd.DataFrame(rows)
