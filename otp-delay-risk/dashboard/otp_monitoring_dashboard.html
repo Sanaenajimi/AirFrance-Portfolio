@@ -165,8 +165,7 @@
 
   <div class="disclaimer">
     ⚠️ Données 100% simulées à des fins de démonstration (portfolio). Aucune donnée réelle Air France
-    n'est utilisée. Le modèle, les métriques et le backlog illustrent le fonctionnement attendu du
-    poste de Business Analyst du modèle de risque OTP.
+    n'est utilisée. Modèle J−1, évalué sur un jeu de test hors échantillon. Baseline exploratoire : les performances sont modestes et ne justifient pas un déploiement. Backlog fictif.
   </div>
 
   <section id="kpis">
@@ -175,7 +174,7 @@
   </section>
 
   <section>
-    <div class="card-head"><h2>Suivi hebdomadaire — taux de rupture OTP (réel vs prédit)</h2></div>
+    <div class="card-head"><h2>Suivi hebdomadaire — ruptures observées vs alertes du modèle</h2></div>
     <div class="card">
       <div id="weeklyBreachChart"></div>
       <div class="legend" id="weeklyBreachLegend"></div>
@@ -251,8 +250,8 @@
 <div class="tooltip" id="tooltip"></div>
 
 <script>
-const DASHBOARD_DATA = {"generated_at": "2026-08-13T14:14:46.393881+00:00", "metrics": {"auc": 0.951, "precision": 0.812, "recall": 0.586, "f1": 0.68, "brier_score": 0.065, "n_train": 16086, "n_test": 3914, "test_period_start": "2025-06-17", "test_period_end": "2025-07-29"}, "confusion_matrix": {"labels": ["OTP respecté (<=15min)", "Rupture OTP (>15min)"], "matrix": [[3179, 88], [268, 379]]}, "top_features": [{"feature": "crew_ready_on_time", "importance": 0.28}, {"feature": "atc_restriction", "importance": 0.202}, {"feature": "strike_day", "importance": 0.173}, {"feature": "weather_severity", "importance": 0.113}, {"feature": "rotation_inherited_delay_min", "importance": 0.096}, {"feature": "ground_handling_delay_min", "importance": 0.076}, {"feature": "turnaround_minutes", "importance": 0.02}, {"feature": "destination", "importance": 0.009}, {"feature": "day_of_week", "importance": 0.008}, {"feature": "pax_load_factor", "importance": 0.006}], "risk_by_hub": {"CDG": 0.154, "ORY": 0.128}, "risk_by_haul_type": {"court-courrier": 0.142, "long-courrier": 0.172, "moyen-courrier": 0.144}, "risk_by_destination_top10": {"DXB": 0.188, "RUN": 0.187, "JFK": 0.186, "MRS": 0.18, "NRT": 0.165, "LIS": 0.165, "YUL": 0.163, "PVG": 0.163, "FDF": 0.156, "LHR": 0.153}, "weekly_monitoring": [{"week": "2024-12-30", "n_flights": 464, "otp_breach_rate_actual": 0.119, "otp_breach_rate_predicted": 0.091, "model_auc": 0.97}, {"week": "2025-01-06", "n_flights": 602, "otp_breach_rate_actual": 0.116, "otp_breach_rate_predicted": 0.09, "model_auc": 0.973}, {"week": "2025-01-13", "n_flights": 660, "otp_breach_rate_actual": 0.102, "otp_breach_rate_predicted": 0.088, "model_auc": 0.977}, {"week": "2025-01-20", "n_flights": 718, "otp_breach_rate_actual": 0.121, "otp_breach_rate_predicted": 0.109, "model_auc": 0.969}, {"week": "2025-01-27", "n_flights": 659, "otp_breach_rate_actual": 0.14, "otp_breach_rate_predicted": 0.106, "model_auc": 0.971}, {"week": "2025-02-03", "n_flights": 676, "otp_breach_rate_actual": 0.123, "otp_breach_rate_predicted": 0.08, "model_auc": 0.948}, {"week": "2025-02-10", "n_flights": 656, "otp_breach_rate_actual": 0.134, "otp_breach_rate_predicted": 0.096, "model_auc": 0.982}, {"week": "2025-02-17", "n_flights": 659, "otp_breach_rate_actual": 0.131, "otp_breach_rate_predicted": 0.1, "model_auc": 0.957}, {"week": "2025-02-24", "n_flights": 672, "otp_breach_rate_actual": 0.125, "otp_breach_rate_predicted": 0.098, "model_auc": 0.967}, {"week": "2025-03-03", "n_flights": 670, "otp_breach_rate_actual": 0.116, "otp_breach_rate_predicted": 0.1, "model_auc": 0.963}, {"week": "2025-03-10", "n_flights": 651, "otp_breach_rate_actual": 0.132, "otp_breach_rate_predicted": 0.117, "model_auc": 0.972}, {"week": "2025-03-17", "n_flights": 653, "otp_breach_rate_actual": 0.109, "otp_breach_rate_predicted": 0.089, "model_auc": 0.963}, {"week": "2025-03-24", "n_flights": 663, "otp_breach_rate_actual": 0.127, "otp_breach_rate_predicted": 0.107, "model_auc": 0.978}, {"week": "2025-03-31", "n_flights": 671, "otp_breach_rate_actual": 0.182, "otp_breach_rate_predicted": 0.155, "model_auc": 0.974}, {"week": "2025-04-07", "n_flights": 685, "otp_breach_rate_actual": 0.174, "otp_breach_rate_predicted": 0.142, "model_auc": 0.955}, {"week": "2025-04-14", "n_flights": 655, "otp_breach_rate_actual": 0.139, "otp_breach_rate_predicted": 0.104, "model_auc": 0.965}, {"week": "2025-04-21", "n_flights": 707, "otp_breach_rate_actual": 0.126, "otp_breach_rate_predicted": 0.106, "model_auc": 0.971}, {"week": "2025-04-28", "n_flights": 681, "otp_breach_rate_actual": 0.116, "otp_breach_rate_predicted": 0.097, "model_auc": 0.976}, {"week": "2025-05-05", "n_flights": 673, "otp_breach_rate_actual": 0.135, "otp_breach_rate_predicted": 0.104, "model_auc": 0.961}, {"week": "2025-05-12", "n_flights": 637, "otp_breach_rate_actual": 0.11, "otp_breach_rate_predicted": 0.086, "model_auc": 0.975}, {"week": "2025-05-19", "n_flights": 695, "otp_breach_rate_actual": 0.135, "otp_breach_rate_predicted": 0.106, "model_auc": 0.97}, {"week": "2025-05-26", "n_flights": 707, "otp_breach_rate_actual": 0.124, "otp_breach_rate_predicted": 0.096, "model_auc": 0.97}, {"week": "2025-06-02", "n_flights": 662, "otp_breach_rate_actual": 0.13, "otp_breach_rate_predicted": 0.109, "model_auc": 0.973}, {"week": "2025-06-09", "n_flights": 690, "otp_breach_rate_actual": 0.141, "otp_breach_rate_predicted": 0.11, "model_auc": 0.959}, {"week": "2025-06-16", "n_flights": 659, "otp_breach_rate_actual": 0.118, "otp_breach_rate_predicted": 0.088, "model_auc": 0.954}, {"week": "2025-06-23", "n_flights": 657, "otp_breach_rate_actual": 0.102, "otp_breach_rate_predicted": 0.084, "model_auc": 0.965}, {"week": "2025-06-30", "n_flights": 648, "otp_breach_rate_actual": 0.185, "otp_breach_rate_predicted": 0.122, "model_auc": 0.947}, {"week": "2025-07-07", "n_flights": 684, "otp_breach_rate_actual": 0.19, "otp_breach_rate_predicted": 0.139, "model_auc": 0.948}, {"week": "2025-07-14", "n_flights": 642, "otp_breach_rate_actual": 0.188, "otp_breach_rate_predicted": 0.136, "model_auc": 0.956}, {"week": "2025-07-21", "n_flights": 649, "otp_breach_rate_actual": 0.194, "otp_breach_rate_predicted": 0.136, "model_auc": 0.951}, {"week": "2025-07-28", "n_flights": 195, "otp_breach_rate_actual": 0.154, "otp_breach_rate_predicted": 0.108, "model_auc": 0.937}], "overall_otp_breach_rate": 0.136, "n_flights_total": 20000};
-const BACKLOG_SUMMARY = {"total_items": 10, "by_status": {"Fait": 3, "En cours": 2, "A faire": 4, "En revue": 1}, "by_priority": {"Must": 5, "Should": 3, "Could": 1, "Won't (ce trimestre)": 1}, "items": [{"id": "OTP-001", "titre": "Ajout feature meteo aeroport arrivee", "statut": "Fait", "priorite": "Must", "release": "2026-S1"}, {"id": "OTP-002", "titre": "Alerting automatique seuil de risque", "statut": "En cours", "priorite": "Must", "release": "2026-S1"}, {"id": "OTP-003", "titre": "Dashboard monitoring derive du modele", "statut": "Fait", "priorite": "Must", "release": "2026-S1"}, {"id": "OTP-004", "titre": "Integration donnees correspondances bagages", "statut": "A faire", "priorite": "Should", "release": "2026-S2"}, {"id": "OTP-005", "titre": "Refonte alimentation quasi temps reel", "statut": "A faire", "priorite": "Should", "release": "2026-S2"}, {"id": "OTP-006", "titre": "Explicabilite du score par vol (SHAP)", "statut": "En revue", "priorite": "Should", "release": "2026-S1"}, {"id": "OTP-007", "titre": "Segmentation du modele par type de courrier", "statut": "A faire", "priorite": "Could", "release": "2026-S3"}, {"id": "OTP-008", "titre": "Revue mensuelle avec business owners", "statut": "Fait", "priorite": "Must", "release": "Recurrent"}, {"id": "OTP-009", "titre": "Documentation MCO et plan de continuite", "statut": "En cours", "priorite": "Must", "release": "2026-S1"}, {"id": "OTP-010", "titre": "Extension aux escales court-courrier regionales", "statut": "A faire", "priorite": "Won't (ce trimestre)", "release": "Backlog"}]};
+const DASHBOARD_DATA = {"generated_at":"2026-12-30T14:57:22.555406+00:00","metrics":{"auc":0.567,"precision":0.189,"recall":0.522,"f1":0.277,"brier_score":0.137,"threshold":0.1541796840149782,"threshold_selection":"Max validation recall under 20% alert budget","validation_alert_rate":0.191,"test_alert_rate":0.453,"n_validation":2071,"n_train":14015,"n_test":3914,"test_period_start":"2025-06-17","test_period_end":"2025-07-29"},"confusion_matrix":{"labels":["OTP respecté (<=15min)","Rupture OTP (>15min)"],"matrix":[[1833,1439],[307,335]]},"top_features":[{"feature":"destination","importance":0.277},{"feature":"scheduled_hour","importance":0.222},{"feature":"day_of_week","importance":0.166},{"feature":"aircraft_type","importance":0.095},{"feature":"is_holiday_period","importance":0.085},{"feature":"month","importance":0.078},{"feature":"hub","importance":0.029},{"feature":"haul_type","importance":0.025},{"feature":"min_turnaround_required","importance":0.023}],"risk_by_hub":{"CDG":0.168,"ORY":0.149},"risk_by_haul_type":{"court-courrier":0.15,"long-courrier":0.192,"moyen-courrier":0.165},"risk_by_hub_and_haul":[{"hub":"CDG","haul_type":"court-courrier","risk_score":0.157},{"hub":"CDG","haul_type":"long-courrier","risk_score":0.196},{"hub":"CDG","haul_type":"moyen-courrier","risk_score":0.168},{"hub":"ORY","haul_type":"court-courrier","risk_score":0.128},{"hub":"ORY","haul_type":"long-courrier","risk_score":0.179},{"hub":"ORY","haul_type":"moyen-courrier","risk_score":0.158}],"n_by_destination":{"AMS":221,"ATL":42,"BCN":229,"BOD":272,"DXB":109,"FCO":156,"FDF":95,"FRA":217,"JFK":139,"LHR":241,"LIS":142,"LYS":285,"MAD":219,"MRS":325,"MXP":162,"NCE":297,"NRT":45,"NTE":227,"PVG":62,"RUN":54,"TLS":292,"YUL":83},"risk_by_destination_top10":{"YUL":0.259,"NRT":0.241,"FRA":0.21,"ATL":0.2,"JFK":0.194,"RUN":0.187,"FDF":0.186,"BOD":0.179,"MRS":0.173,"FCO":0.173},"weekly_monitoring":[{"week":"2025-06-16","n_flights":439,"otp_breach_rate_actual":0.118,"otp_breach_rate_predicted":0.223,"precision":0.153,"recall":0.288,"model_auc":0.546},{"week":"2025-06-23","n_flights":657,"otp_breach_rate_actual":0.1,"otp_breach_rate_predicted":0.213,"precision":0.114,"recall":0.242,"model_auc":0.564},{"week":"2025-06-30","n_flights":648,"otp_breach_rate_actual":0.182,"otp_breach_rate_predicted":0.535,"precision":0.207,"recall":0.61,"model_auc":0.542},{"week":"2025-07-07","n_flights":684,"otp_breach_rate_actual":0.19,"otp_breach_rate_predicted":0.55,"precision":0.205,"recall":0.592,"model_auc":0.545},{"week":"2025-07-14","n_flights":642,"otp_breach_rate_actual":0.187,"otp_breach_rate_predicted":0.553,"precision":0.2,"recall":0.592,"model_auc":0.549},{"week":"2025-07-21","n_flights":649,"otp_breach_rate_actual":0.194,"otp_breach_rate_predicted":0.579,"precision":0.186,"recall":0.556,"model_auc":0.52},{"week":"2025-07-28","n_flights":195,"otp_breach_rate_actual":0.154,"otp_breach_rate_predicted":0.421,"precision":0.171,"recall":0.467,"model_auc":0.498}],"overall_otp_breach_rate":0.136,"test_otp_breach_rate":0.164,"prediction_horizon":"J-1; schedule and calendar features only","n_flights_total":20000};
+const BACKLOG_SUMMARY = {"total_items":10,"by_status":{"A faire":6,"En cours":3,"En revue":1},"by_priority":{"Must":5,"Should":3,"Could":1,"Won't (ce trimestre)":1},"items":[{"id":"OTP-001","titre":"Ajout feature meteo aeroport arrivee","statut":"A faire","priorite":"Must","release":"2026-S2"},{"id":"OTP-002","titre":"Alerting automatique seuil de risque","statut":"En cours","priorite":"Must","release":"2026-S1"},{"id":"OTP-003","titre":"Dashboard monitoring derive du modele","statut":"En cours","priorite":"Must","release":"2026-S1"},{"id":"OTP-004","titre":"Integration donnees correspondances bagages","statut":"A faire","priorite":"Should","release":"2026-S2"},{"id":"OTP-005","titre":"Refonte alimentation quasi temps reel","statut":"A faire","priorite":"Should","release":"2026-S2"},{"id":"OTP-006","titre":"Explicabilite du score par vol (SHAP)","statut":"En revue","priorite":"Should","release":"2026-S1"},{"id":"OTP-007","titre":"Segmentation du modele par type de courrier","statut":"A faire","priorite":"Could","release":"2026-S3"},{"id":"OTP-008","titre":"Revue mensuelle avec business owners","statut":"A faire","priorite":"Must","release":"Recurrent"},{"id":"OTP-009","titre":"Documentation MCO et plan de continuite","statut":"En cours","priorite":"Must","release":"2026-S1"},{"id":"OTP-010","titre":"Extension aux escales court-courrier regionales","statut":"A faire","priorite":"Won't (ce trimestre)","release":"Backlog"}]};
 
 const root = document.querySelector('.viz-root');
 const cssVar = (name) => getComputedStyle(root).getPropertyValue(name).trim();
@@ -295,7 +294,9 @@ function renderKpis() {
     { label: 'Rappel', value: fmtPct(m.recall) },
     { label: 'F1-score', value: m.f1.toFixed(3) },
     { label: 'Taux rupture OTP global', value: fmtPct(DASHBOARD_DATA.overall_otp_breach_rate) },
-    { label: 'Vols analysés', value: DASHBOARD_DATA.n_flights_total.toLocaleString('fr-FR') },
+    { label: 'Vols test', value: m.n_test.toLocaleString('fr-FR') },
+    { label: 'Taux d’alertes test', value: fmtPct(m.test_alert_rate) },
+    { label: 'Budget alertes validation (cible 20%)', value: fmtPct(m.validation_alert_rate) },
   ];
   tiles.forEach(t => {
     const div = document.createElement('div');
@@ -358,7 +359,7 @@ function renderWeeklyBreachChart() {
     const d = data[idx];
     hoverLine.setAttribute('x1', x(idx)); hoverLine.setAttribute('x2', x(idx)); hoverLine.setAttribute('opacity', 1);
     showTooltip(
-      `<strong>Semaine du ${d.week}</strong><br>Réel: ${fmtPct(d.otp_breach_rate_actual)} · Prédit: ${fmtPct(d.otp_breach_rate_predicted)}<br>n=${d.n_flights} vols`,
+      `<strong>Semaine du ${d.week}</strong><br>Observé: ${fmtPct(d.otp_breach_rate_actual)} · Alertes: ${fmtPct(d.otp_breach_rate_predicted)}<br>n=${d.n_flights} vols`,
       e.clientX, e.clientY
     );
   });
@@ -369,7 +370,7 @@ function renderWeeklyBreachChart() {
 
   const legend = document.getElementById('weeklyBreachLegend');
   legend.innerHTML = `
-    <div class="item"><span class="swatch" style="background:${cssVar('--series-1')}"></span>Taux réel de rupture OTP</div>
+    <div class="item"><span class="swatch" style="background:${cssVar('--series-1')}"></span>Taux de rupture observé (simulé)</div>
     <div class="item"><span class="swatch" style="background:${cssVar('--series-2')}"></span>Taux prédit par le modèle</div>`;
 }
 
@@ -380,7 +381,7 @@ function renderWeeklyAucChart() {
   const data = DASHBOARD_DATA.weekly_monitoring.filter(d => d.model_auc !== null);
   const w = container.clientWidth || 520, h = 240, padL = 40, padR = 16, padT = 16, padB = 28;
   const plotW = w - padL - padR, plotH = h - padT - padB;
-  const minY = 0.6, maxY = 1.0;
+  const minY = 0.0, maxY = 1.0;
   const x = i => padL + (i / (data.length - 1)) * plotW;
   const y = v => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
 
@@ -393,8 +394,8 @@ function renderWeeklyAucChart() {
     label.textContent = val.toFixed(2);
     svg.appendChild(label);
   }
-  // seuil MCO de référence
-  const seuil = 0.85;
+  // Référence d'un classement aléatoire : AUC 0,5.
+  const seuil = 0.5;
   svg.appendChild(svgEl('line', { x1: padL, x2: w - padR, y1: y(seuil), y2: y(seuil), stroke: cssVar('--status-warning'), 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }));
 
   const path = data.map((d, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${y(d.model_auc)}`).join(' ');
