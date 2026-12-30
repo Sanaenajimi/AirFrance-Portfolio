@@ -314,16 +314,16 @@
         <div class="pill-row">
           <span class="pill tone-info">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2M7.8 16.2a5.5 5.5 0 0 1 0-8.4M16.2 7.8a5.5 5.5 0 0 1 0 8.4"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
-            Fenêtre S10 · scoring actif
+            Test temporel · démonstration J−1
           </span>
-          <span class="pill tone-neutral">CDG · ORY · escales province</span>
+          <span class="pill tone-neutral">CDG · ORY</span>
         </div>
         <h1>Risque<br><span class="accent">OTP</span> en escale</h1>
-        <p class="lede">Chaque minute au sol se joue avant le départ. Ce tableau de bord suit le modèle de prédiction du risque de rupture OTP : performance, dérive hebdomadaire, facteurs contributeurs et backlog produit.</p>
+        <p class="lede">Chaque minute au sol se joue avant le départ. Ce tableau de bord illustre une baseline à J−1, évaluée hors échantillon. Aucune mesure opérationnelle observée après le scoring n'est utilisée. Les performances sont modestes : modèle non déployable en l'état.</p>
         <div class="hero-stats">
-          <div><p class="label">Vols scorés / jour</p><p class="value num">1 284</p></div>
-          <div><p class="label">AUC test</p><p class="value num">0.842</p></div>
-          <div><p class="label">Alertes / jour</p><p class="value num">231</p></div>
+          <div><p class="label">Vols test</p><p id="heroN" class="value num"></p></div>
+          <div><p class="label">AUC test</p><p id="heroAuc" class="value num"></p></div>
+          <div><p class="label">Taux alertes test</p><p id="heroAlert" class="value num"></p></div>
         </div>
       </div>
       <div class="hero-media">
@@ -348,14 +348,14 @@
 
     <section>
       <div class="section-title">
-        <div class="left"><span class="index num">02</span><h2>Taux de rupture OTP — réel vs prédit</h2></div>
-        <span class="hint">10 semaines glissantes, en %</span>
+        <div class="left"><span class="index num">02</span><h2>Taux de rupture OTP — observé vs alertes</h2></div>
+        <span class="hint">Fenêtre test uniquement, en %</span>
       </div>
       <div class="surface panel">
         <div id="weeklyChart"></div>
         <div class="legend-row">
-          <span class="swatch-item"><i class="swatch" style="background:var(--chart-1)"></i>Taux réel</span>
-          <span class="swatch-item"><i class="swatch" style="background:var(--chart-2)"></i>Taux prédit</span>
+          <span class="swatch-item"><i class="swatch" style="background:var(--chart-1)"></i>Ruptures observées (simulées)</span>
+          <span class="swatch-item"><i class="swatch" style="background:var(--chart-2)"></i>Taux d’alertes</span>
         </div>
       </div>
     </section>
@@ -479,7 +479,7 @@
       <section>
         <div class="section-title">
           <div class="left"><span class="index num">04</span><h2>Contrôle de conformité automatisé</h2></div>
-          <span class="hint">équivalent de validate_registre.py</span>
+          <span class="hint">extrait illustratif ; contrôles complets dans le script</span>
         </div>
         <div class="surface panel" id="privacyAudit"></div>
       </section>
@@ -539,7 +539,7 @@
       <section>
         <div class="section-title">
           <div class="left"><span class="index num">04</span><h2>Contrôle de conformité automatisé</h2></div>
-          <span class="hint">équivalent de validate_registre_ia.py</span>
+          <span class="hint">extrait illustratif ; contrôles complets dans le script</span>
         </div>
         <div class="surface panel" id="aiAudit"></div>
       </section>
@@ -559,81 +559,39 @@
 // ---------------------------------------------------------------------------
 // Données 100% simulées à des fins de démonstration (portfolio).
 // ---------------------------------------------------------------------------
+const DASHBOARD_DATA = {"generated_at":"2026-12-30T14:57:22.555406+00:00","metrics":{"auc":0.567,"precision":0.189,"recall":0.522,"f1":0.277,"brier_score":0.137,"threshold":0.1541796840149782,"threshold_selection":"Max validation recall under 20% alert budget","validation_alert_rate":0.191,"test_alert_rate":0.453,"n_validation":2071,"n_train":14015,"n_test":3914,"test_period_start":"2025-06-17","test_period_end":"2025-07-29"},"confusion_matrix":{"labels":["OTP respecté (<=15min)","Rupture OTP (>15min)"],"matrix":[[1833,1439],[307,335]]},"top_features":[{"feature":"destination","importance":0.277},{"feature":"scheduled_hour","importance":0.222},{"feature":"day_of_week","importance":0.166},{"feature":"aircraft_type","importance":0.095},{"feature":"is_holiday_period","importance":0.085},{"feature":"month","importance":0.078},{"feature":"hub","importance":0.029},{"feature":"haul_type","importance":0.025},{"feature":"min_turnaround_required","importance":0.023}],"risk_by_hub":{"CDG":0.168,"ORY":0.149},"risk_by_haul_type":{"court-courrier":0.15,"long-courrier":0.192,"moyen-courrier":0.165},"risk_by_hub_and_haul":[{"hub":"CDG","haul_type":"court-courrier","risk_score":0.157},{"hub":"CDG","haul_type":"long-courrier","risk_score":0.196},{"hub":"CDG","haul_type":"moyen-courrier","risk_score":0.168},{"hub":"ORY","haul_type":"court-courrier","risk_score":0.128},{"hub":"ORY","haul_type":"long-courrier","risk_score":0.179},{"hub":"ORY","haul_type":"moyen-courrier","risk_score":0.158}],"n_by_destination":{"AMS":221,"ATL":42,"BCN":229,"BOD":272,"DXB":109,"FCO":156,"FDF":95,"FRA":217,"JFK":139,"LHR":241,"LIS":142,"LYS":285,"MAD":219,"MRS":325,"MXP":162,"NCE":297,"NRT":45,"NTE":227,"PVG":62,"RUN":54,"TLS":292,"YUL":83},"risk_by_destination_top10":{"YUL":0.259,"NRT":0.241,"FRA":0.21,"ATL":0.2,"JFK":0.194,"RUN":0.187,"FDF":0.186,"BOD":0.179,"MRS":0.173,"FCO":0.173},"weekly_monitoring":[{"week":"2025-06-16","n_flights":439,"otp_breach_rate_actual":0.118,"otp_breach_rate_predicted":0.223,"precision":0.153,"recall":0.288,"model_auc":0.546},{"week":"2025-06-23","n_flights":657,"otp_breach_rate_actual":0.1,"otp_breach_rate_predicted":0.213,"precision":0.114,"recall":0.242,"model_auc":0.564},{"week":"2025-06-30","n_flights":648,"otp_breach_rate_actual":0.182,"otp_breach_rate_predicted":0.535,"precision":0.207,"recall":0.61,"model_auc":0.542},{"week":"2025-07-07","n_flights":684,"otp_breach_rate_actual":0.19,"otp_breach_rate_predicted":0.55,"precision":0.205,"recall":0.592,"model_auc":0.545},{"week":"2025-07-14","n_flights":642,"otp_breach_rate_actual":0.187,"otp_breach_rate_predicted":0.553,"precision":0.2,"recall":0.592,"model_auc":0.549},{"week":"2025-07-21","n_flights":649,"otp_breach_rate_actual":0.194,"otp_breach_rate_predicted":0.579,"precision":0.186,"recall":0.556,"model_auc":0.52},{"week":"2025-07-28","n_flights":195,"otp_breach_rate_actual":0.154,"otp_breach_rate_predicted":0.421,"precision":0.171,"recall":0.467,"model_auc":0.498}],"overall_otp_breach_rate":0.136,"test_otp_breach_rate":0.164,"prediction_horizon":"J-1; schedule and calendar features only","n_flights_total":20000};
+const BACKLOG_SUMMARY = {"total_items":10,"by_status":{"A faire":6,"En cours":3,"En revue":1},"by_priority":{"Must":5,"Should":3,"Could":1,"Won't (ce trimestre)":1},"items":[{"id":"OTP-001","titre":"Ajout feature meteo aeroport arrivee","statut":"A faire","priorite":"Must","release":"2026-S2"},{"id":"OTP-002","titre":"Alerting automatique seuil de risque","statut":"En cours","priorite":"Must","release":"2026-S1"},{"id":"OTP-003","titre":"Dashboard monitoring derive du modele","statut":"En cours","priorite":"Must","release":"2026-S1"},{"id":"OTP-004","titre":"Integration donnees correspondances bagages","statut":"A faire","priorite":"Should","release":"2026-S2"},{"id":"OTP-005","titre":"Refonte alimentation quasi temps reel","statut":"A faire","priorite":"Should","release":"2026-S2"},{"id":"OTP-006","titre":"Explicabilite du score par vol (SHAP)","statut":"En revue","priorite":"Should","release":"2026-S1"},{"id":"OTP-007","titre":"Segmentation du modele par type de courrier","statut":"A faire","priorite":"Could","release":"2026-S3"},{"id":"OTP-008","titre":"Revue mensuelle avec business owners","statut":"A faire","priorite":"Must","release":"Recurrent"},{"id":"OTP-009","titre":"Documentation MCO et plan de continuite","statut":"En cours","priorite":"Must","release":"2026-S1"},{"id":"OTP-010","titre":"Extension aux escales court-courrier regionales","statut":"A faire","priorite":"Won't (ce trimestre)","release":"Backlog"}]};
+const metrics = DASHBOARD_DATA.metrics;
+const fmt_pct = x => (100 * x).toFixed(1).replace('.', ',') + ' %';
 const kpis = [
-  { label: "AUC (test)", value: "0.842", delta: "+0.018 vs semaine -1", good: true },
-  { label: "Rappel ruptures", value: "78,4 %", delta: "seuil 0,38", good: true },
-  { label: "Précision", value: "61,2 %", delta: "-1,4 pt", good: false },
-  { label: "Vols scorés / jour", value: "1 284", delta: "CDG + ORY + escales", good: true },
-  { label: "Taux rupture OTP", value: "17,9 %", delta: "-0,6 pt vs N-1", good: true },
+  { label: "AUC (test)", value: metrics.auc.toFixed(3), delta: "référence aléatoire 0,5", good: metrics.auc >= 0.75 },
+  { label: "Rappel ruptures", value: fmt_pct(metrics.recall), delta: "seuil choisi sur validation", good: false },
+  { label: "Précision", value: fmt_pct(metrics.precision), delta: "hors échantillon", good: false },
+  { label: "Vols test", value: metrics.n_test.toLocaleString('fr-FR'), delta: "CDG + ORY", good: true },
+  { label: "Taux rupture OTP", value: fmt_pct(DASHBOARD_DATA.test_otp_breach_rate), delta: "observé (simulé), test", good: false },
 ];
-
-const weekly = [
-  { week: "S01", reel: 19.4, predit: 18.8 },
-  { week: "S02", reel: 21.1, predit: 20.2 },
-  { week: "S03", reel: 18.2, predit: 18.9 },
-  { week: "S04", reel: 17.5, predit: 17.9 },
-  { week: "S05", reel: 22.8, predit: 21.4 },
-  { week: "S06", reel: 20.3, predit: 20.7 },
-  { week: "S07", reel: 16.9, predit: 17.6 },
-  { week: "S08", reel: 15.8, predit: 16.4 },
-  { week: "S09", reel: 18.6, predit: 18.1 },
-  { week: "S10", reel: 17.9, predit: 17.7 },
-];
-
-const auc = [
-  { week: "S01", auc: 0.802 }, { week: "S02", auc: 0.811 }, { week: "S03", auc: 0.798 },
-  { week: "S04", auc: 0.819 }, { week: "S05", auc: 0.807 }, { week: "S06", auc: 0.826 },
-  { week: "S07", auc: 0.833 }, { week: "S08", auc: 0.821 }, { week: "S09", auc: 0.824 },
-  { week: "S10", auc: 0.842 },
-];
-
-const confusion = { tp: 412, fp: 261, fn: 113, tn: 2114 };
-
-const hubs = [
-  { hub: "CDG", court: 0.22, moyen: 0.31, long: 0.18 },
-  { hub: "ORY", court: 0.17, moyen: 0.24, long: 0.12 },
-  { hub: "LYS", court: 0.26, moyen: 0.29, long: 0.15 },
-  { hub: "NCE", court: 0.19, moyen: 0.21, long: 0.11 },
-  { hub: "MRS", court: 0.24, moyen: 0.27, long: 0.14 },
-];
-
-const destinations = [
-  { code: "AMS", ville: "Amsterdam", risque: 0.38, vols: 214 },
-  { code: "FCO", ville: "Rome", risque: 0.35, vols: 168 },
-  { code: "LHR", ville: "Londres", risque: 0.33, vols: 242 },
-  { code: "BCN", ville: "Barcelone", risque: 0.31, vols: 187 },
-  { code: "MAD", ville: "Madrid", risque: 0.29, vols: 176 },
-  { code: "JFK", ville: "New York", risque: 0.27, vols: 98 },
-  { code: "IST", ville: "Istanbul", risque: 0.26, vols: 84 },
-  { code: "DXB", ville: "Dubaï", risque: 0.24, vols: 62 },
-  { code: "ALG", ville: "Alger", risque: 0.23, vols: 74 },
-  { code: "TLS", ville: "Toulouse", risque: 0.21, vols: 205 },
-];
-
-const drivers = [
-  { facteur: "Retard vol entrant (min)", importance: 0.24 },
-  { facteur: "Charge bagages soute", importance: 0.17 },
-  { facteur: "Créneau horaire (pic)", importance: 0.14 },
-  { facteur: "Météo — vent / visibilité", importance: 0.12 },
-  { facteur: "Effectif piste disponible", importance: 0.11 },
-  { facteur: "Type d'avion / config", importance: 0.09 },
-  { facteur: "Temps d'escale planifié", importance: 0.08 },
-  { facteur: "Correspondances PAX", importance: 0.05 },
-];
-
-const backlog = [
-  { id: "OTP-01", titre: "Cadrage métier du risque OTP avec Ground Ops", prio: "Must", statut: "Fait", release: "R1" },
-  { id: "OTP-02", titre: "Dictionnaire de données escale (bagages, piste, météo)", prio: "Must", statut: "Fait", release: "R1" },
-  { id: "OTP-03", titre: "Baseline modèle gradient boosting + calibration", prio: "Must", statut: "Fait", release: "R1" },
-  { id: "OTP-04", titre: "Définition du seuil d'alerte par hub", prio: "Must", statut: "En cours", release: "R2" },
-  { id: "OTP-05", titre: "Monitoring drift hebdomadaire automatisé", prio: "Should", statut: "En cours", release: "R2" },
-  { id: "OTP-06", titre: "Explicabilité SHAP par vol pour les superviseurs", prio: "Should", statut: "En revue", release: "R2" },
-  { id: "OTP-07", titre: "Boucle de feedback superviseur piste", prio: "Should", statut: "À faire", release: "R3" },
-  { id: "OTP-08", titre: "Intégration alertes dans l'outil escale", prio: "Could", statut: "À faire", release: "R3" },
-  { id: "OTP-09", titre: "Extension escales province", prio: "Could", statut: "À faire", release: "R3" },
-  { id: "OTP-10", titre: "Prédiction temps de roulage temps réel", prio: "Won't", statut: "À faire", release: "—" },
-];
-
+const weekly = DASHBOARD_DATA.weekly_monitoring.map(r => ({
+  week: r.week.slice(5), reel: +(100*r.otp_breach_rate_actual).toFixed(1), predit: +(100*r.otp_breach_rate_predicted).toFixed(1)
+}));
+const auc = DASHBOARD_DATA.weekly_monitoring.filter(r => r.model_auc !== null).map(r => ({
+  week: r.week.slice(5), auc: r.model_auc
+}));
+const cm = DASHBOARD_DATA.confusion_matrix.matrix;
+const confusion = { tp: cm[1][1], fp: cm[0][1], fn: cm[1][0], tn: cm[0][0] };
+const hubs = Object.keys(DASHBOARD_DATA.risk_by_hub).map(hub => {
+  const values = DASHBOARD_DATA.risk_by_hub_and_haul.filter(r => r.hub === hub);
+  const score = haul => (values.find(r => r.haul_type === haul) || {}).risk_score || 0;
+  return { hub, court: score('court-courrier'), moyen: score('moyen-courrier'), long: score('long-courrier') };
+});
+const cityNames = {AMS:"Amsterdam",ATL:"Atlanta",BCN:"Barcelone",BOD:"Bordeaux",DXB:"Dubaï",FCO:"Rome",FDF:"Fort-de-France",FRA:"Francfort",JFK:"New York",LHR:"Londres",LIS:"Lisbonne",LYS:"Lyon",MAD:"Madrid",MRS:"Marseille",MXP:"Milan",NCE:"Nice",NRT:"Tokyo",NTE:"Nantes",PVG:"Shanghai",RUN:"La Réunion",TLS:"Toulouse",YUL:"Montréal"};
+const destinations = Object.entries(DASHBOARD_DATA.risk_by_destination_top10).map(([code,risque]) => ({
+  code, ville: cityNames[code] || code, risque, vols: DASHBOARD_DATA.n_by_destination[code] || 0
+}));
+const drivers = DASHBOARD_DATA.top_features.map(r => ({ facteur: r.feature, importance: r.importance }));
+const backlog = BACKLOG_SUMMARY.items.map(r => ({
+  id: r.id, titre: r.titre, prio: r.priorite, statut: r.statut, release: r.release
+}));
+ 
 // ---------------------------------------------------------------------------
 // Données Privacy Coordinator — registre des traitements (article 30 RGPD)
 // ---------------------------------------------------------------------------
@@ -727,6 +685,9 @@ themeToggle.addEventListener('click', () => {
 
 // ---------- KPI cards ----------
 function renderKpis() {
+  document.getElementById('heroN').textContent = metrics.n_test.toLocaleString('fr-FR');
+  document.getElementById('heroAuc').textContent = metrics.auc.toFixed(3);
+  document.getElementById('heroAlert').textContent = fmt_pct(metrics.test_alert_rate);
   const grid = document.getElementById('kpiGrid');
   grid.innerHTML = '';
   kpis.forEach(k => {
@@ -794,7 +755,7 @@ function renderWeeklyChart() {
     idx = Math.max(0, Math.min(weekly.length - 1, idx));
     const d = weekly[idx];
     hoverLine.setAttribute('x1', x(idx)); hoverLine.setAttribute('x2', x(idx)); hoverLine.setAttribute('opacity', 1);
-    showTooltip(`<strong>${d.week}</strong><br>Réel : ${d.reel} % · Prédit : ${d.predit} %`, e.clientX, e.clientY);
+    showTooltip(`<strong>${d.week}</strong><br>Observé : ${d.reel} % · Alertes : ${d.predit} %`, e.clientX, e.clientY);
   });
   overlay.addEventListener('mouseleave', () => { hoverLine.setAttribute('opacity', 0); hideTooltip(); });
   svg.appendChild(overlay);
@@ -808,7 +769,7 @@ function renderAucChart() {
   container.innerHTML = '';
   const w = container.clientWidth || 560, h = 268, padL = 34, padR = 8, padT = 12, padB = 26;
   const plotW = w - padL - padR, plotH = h - padT - padB;
-  const minY = 0.75, maxY = 0.88;
+  const minY = 0.0, maxY = 1.0;
   const x = i => padL + (i / (auc.length - 1)) * plotW;
   const y = v => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
 
@@ -876,7 +837,7 @@ function renderHubsChart() {
   container.innerHTML = '';
   const w = container.clientWidth || 520, h = 280, padL = 34, padR = 8, padT = 12, padB = 26;
   const plotW = w - padL - padR, plotH = h - padT - padB;
-  const maxY = 0.35;
+  const maxY = Math.max(0.35, ...hubs.flatMap(h => [h.court,h.moyen,h.long])) * 1.05;
   const groupW = plotW / hubs.length;
   const barW = Math.min(20, groupW / 5);
   const series = ['court', 'moyen', 'long'];
@@ -1073,7 +1034,7 @@ function renderPrivacyAudit() {
   const status = document.createElement('div');
   status.className = 'audit-status ' + (issues.length ? 'warn' : 'ok');
   status.innerHTML = `${issues.length ? ICON_ALERT : ICON_CHECK}
-    <div><p class="audit-title">${registreTraitements.length} traitements contrôlés</p>
+    <div><p class="audit-title">${registreTraitements.length} traitements contrôlés (démo)</p>
     <p class="audit-sub">${issues.length ? issues.length + ' anomalie(s) détectée(s)' : 'Aucune anomalie détectée — registre conforme'}</p></div>`;
   el.appendChild(status);
   issues.forEach(i => {
@@ -1151,7 +1112,7 @@ function renderAiAudit() {
   const status = document.createElement('div');
   status.className = 'audit-status ' + (issues.length ? 'warn' : 'ok');
   status.innerHTML = `${issues.length ? ICON_ALERT : ICON_CHECK}
-    <div><p class="audit-title">${registreUsagesIA.length} usages IA contrôlés</p>
+    <div><p class="audit-title">${registreUsagesIA.length} usages IA contrôlés (démo)</p>
     <p class="audit-sub">${issues.length ? issues.length + ' anomalie(s) détectée(s)' : 'Aucune anomalie détectée'}</p></div>`;
   el.appendChild(status);
   issues.forEach(i => {
