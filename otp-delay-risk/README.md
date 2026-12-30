@@ -51,16 +51,12 @@ python build_dashboard.py
 
 - **Cible** : `otp_breach_15min` — le vol dépasse-t-il 15 minutes de retard au
   départ (définition standard de l'indicateur OTP15) ?
-- **Split temporel** (et non aléatoire) : le modèle est entraîné sur les
-  premiers mois et évalué sur les 6 dernières semaines, pour simuler une
-  fenêtre de monitoring en production plutôt qu'une validation croisée
-  classique — cohérent avec le rôle de suivi en conditions opérationnelles.
+- **Horizon J−1** : seuls le programme et le calendrier déjà connus sont utilisés (hub, destination, type d'appareil et de courrier, heure et calendrier, temps minimum requis). Les retards constatés, météo observée, équipage et handling sont exclus pour éviter les informations futures.
+- **Split temporel** : entraînement sur le passé, validation sur les 3 semaines précédant le test, test sur les 6 dernières semaines. Le seuil maximise le rappel sous un budget illustratif de 20 % de vols alertés sur validation; le modèle et le seuil restent ensuite figés.
 - **Modèle** : Gradient Boosting Classifier (scikit-learn), avec encodage
   one-hot des variables catégorielles (hub, destination, type de courrier,
   type d'appareil).
-- **Suivi hebdomadaire** : le script recalcule les métriques par semaine sur
-  l'ensemble du dataset pour donner une vue de dérive potentielle dans le
-  temps, restituée dans le dashboard.
+- **Suivi hebdomadaire** : uniquement les observations du test hors échantillon, avec AUC, précision, rappel, taux de rupture observé et taux d'alertes. La capacité fixée sur validation peut être dépassée en test en cas de dérive.
 
 ## Dashboard de monitoring
 
@@ -77,5 +73,10 @@ autonome (pas de serveur ni de dépendance externe) qui présente :
 - les facteurs contributeurs au risque (importance des variables),
 - un aperçu de la backlog du modèle.
 
-Il peut être ouvert directement dans n'importe quel navigateur, y compris sans
-connexion réseau.
+Les deux designs (local et GitHub Pages) sont régénérés depuis le même JSON.
+
+### Résultat de démonstration reproductible
+
+Pour 20 000 vols synthétiques (graine 42), la baseline stricte à J−1 donne AUC 0,567, précision 18,9 %, rappel 52,2 %, F1 0,277 et Brier 0,137. Le budget d'alertes est de 19,1 % sur validation mais monte à 45,3 % en test. Cela montre une faible capacité de classement et une dérive du volume d'alertes : le modèle n'est **pas prêt pour la production**. Les prochaines étapes seraient des variables réellement disponibles à J−1, une validation sur données réelles et un seuil défini avec les coûts et capacités métier.
+
+Le dashboard local s'ouvre hors ligne.
