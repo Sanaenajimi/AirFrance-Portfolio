@@ -11,7 +11,7 @@ IA du domaine Ground Ops.
 |---|---|
 | `templates/registre_usages_ia.csv` | Registre des usages IA du domaine, avec classification de risque (AI Act) |
 | `templates/template_declaration_ai_act.md` | Trame de déclaration à faire remplir par tout décideur portant un système d'IA |
-| `validate_registre_ia.py` | Script de contrôle de conformité (déclaration, documentation, supervision humaine, fraîcheur des audits) |
+| `validate_registre_ia.py` | Contrôles de cohérence illustratifs (déclaration, documentation, supervision humaine, fraîcheur des audits) |
 
 ## Ce que couvre le rôle
 
@@ -45,3 +45,5 @@ outil d'affectation des équipes au sol), représentatif d'un usage IA en
 gestion des ressources humaines au sens de l'Annexe III du règlement, et un
 cas **non classifié** (`IA-004`) pour illustrer le fonctionnement du contrôle
 de conformité.
+
+**Limites.** Le classement et les règles de déclaration sont des hypothèses de démonstration à vérifier par un responsable qualifié. La fenêtre annuelle constitue une fréquence interne proposée, pas une obligation universelle ni une certification de conformité. Le script retourne 1 lorsqu'il relève une anomalie : c'est attendu pour l'exemple IA-004. Une classification inconnue est également signalée.
