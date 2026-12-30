@@ -13,11 +13,12 @@ Usage:
 
 import argparse
 import csv
+import unicodedata
 from datetime import date, datetime
 
 REQUIRED_FIELDS = [
     "nom_traitement", "finalite", "base_legale", "categories_donnees",
-    "duree_conservation", "proprietaire_metier",
+    "duree_conservation", "proprietaire_metier", "categories_personnes", "destinataires",
 ]
 REEXAMEN_MAX_MOIS = 18
 
@@ -27,31 +28,38 @@ def months_since(d: date) -> float:
     return (today.year - d.year) * 12 + (today.month - d.month)
 
 
+def normalized(value):
+    return "".join(c for c in unicodedata.normalize("NFD", str(value or "").strip().lower())
+                   if unicodedata.category(c) != "Mn")
+
+
 def validate(rows):
     issues = []
     for row in rows:
         rid = row.get("id", "?")
 
         for field in REQUIRED_FIELDS:
-            if not row.get(field, "").strip():
+            if not (row.get(field) or "").strip():
                 issues.append(f"[{rid}] champ obligatoire manquant : {field}")
 
-        if row.get("dpia_requise", "").strip().lower() == "oui":
-            statut = row.get("dpia_statut", "").strip().lower()
+        if normalized(row.get("dpia_requise")) == "oui":
+            statut = normalized(row.get("dpia_statut"))
             if statut in ("", "non applicable"):
                 issues.append(f"[{rid}] DPIA requise mais statut de DPIA non renseigné")
             elif statut not in ("realisee", "en cours", "a confirmer"):
                 issues.append(f"[{rid}] statut DPIA inattendu : '{row.get('dpia_statut')}'")
 
-        if row.get("transfert_hors_ue", "").strip().lower().startswith("oui"):
-            if not row.get("mesures_securite", "").strip():
+        if normalized(row.get("transfert_hors_ue")).startswith("oui"):
+            if not (row.get("mesures_securite") or "").strip():
                 issues.append(f"[{rid}] transfert hors UE sans mesure de sécurité documentée")
 
-        reexamen_raw = row.get("dernier_reexamen", "").strip()
+        reexamen_raw = (row.get("dernier_reexamen") or "").strip()
         if reexamen_raw:
             try:
                 d = datetime.strptime(reexamen_raw, "%Y-%m-%d").date()
-                if months_since(d) > REEXAMEN_MAX_MOIS:
+                if d > date.today():
+                    issues.append(f"[{rid}] date de réexamen future")
+                elif months_since(d) > REEXAMEN_MAX_MOIS:
                     issues.append(f"[{rid}] dernier réexamen daté du {reexamen_raw} (> {REEXAMEN_MAX_MOIS} mois)")
             except ValueError:
                 issues.append(f"[{rid}] date de réexamen invalide : '{reexamen_raw}'")
@@ -78,7 +86,8 @@ def main():
         print(f"{len(issues)} anomalie(s) détectée(s) :")
         for issue in issues:
             print(f"  - {issue}")
+    return 1 if issues else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
